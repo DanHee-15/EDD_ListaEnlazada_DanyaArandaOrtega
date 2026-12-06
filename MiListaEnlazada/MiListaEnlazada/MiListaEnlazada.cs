@@ -1,6 +1,7 @@
 ﻿using ListaEnlazada.Logica;
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace MiListaEnlazada.Logica
@@ -231,6 +232,60 @@ namespace MiListaEnlazada.Logica
             return listaPrimos;
         }
 
+        //Búsqueda Secuencial
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    return posicion;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        //Búsqueda Secuencial Mejorada
+        public int BusquedaSecuencialMejorada(int valor, out int comparaciones)
+        {
+            Nodo actual = _inicio;
+            int posicion = 0;
+            comparaciones = 0;
+
+            while (actual != null)
+            {
+                comparaciones++;
+                if (actual.Dato == valor)
+                {
+                    return posicion;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        //Método BuscarTodos
+        public MiListaEnlazada BuscarTodos (int valor)
+        {
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+            Nodo actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    posiciones.Agregar(posicion);
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return posiciones;
+        }
 
         //Método ToString
         public override string ToString()
