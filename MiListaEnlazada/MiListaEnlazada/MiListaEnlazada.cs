@@ -1,4 +1,4 @@
-﻿using ListaEnlazada.Logica;
+﻿using MiListaEnlazada.Logica;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -82,13 +82,7 @@ namespace MiListaEnlazada.Logica
                 Agregar(oRandom.Next(minimo, maximo));
             }
         }
-        //Método Limpiar
-        public void Limpiar()
-        {
-            _inicio = null;
-            _fin = null;
-            _cantidad = 0;
-        }
+
 
         //Método cambiar por posición 
         public void Cambiar(int numero, int posicion)
@@ -185,14 +179,14 @@ namespace MiListaEnlazada.Logica
             {
                 return true;
             }
-                return false;
+            return false;
         }
 
         //Metodo obtener pares
         public MiListaEnlazada ObtenerPares()
         {
             var listaPares = new MiListaEnlazada();
-            for(Nodo actual = _inicio; actual != null; actual = actual.Siguiente)
+            for (Nodo actual = _inicio; actual != null; actual = actual.Siguiente)
             {
                 if (EsPar(actual.Dato))
                 {
@@ -204,11 +198,11 @@ namespace MiListaEnlazada.Logica
         //Método es primo
         public bool EsPrimo(int n)
         {
-            if(n < 2)
+            if (n < 2)
             {
                 return false;
             }
-            for(long i = 2; i* i <= n; i++)
+            for (long i = 2; i * i <= n; i++)
             {
                 if (n % i == 0)
                 {
@@ -221,7 +215,7 @@ namespace MiListaEnlazada.Logica
         public MiListaEnlazada ObtenerPrimos()
         {
             var listaPrimos = new MiListaEnlazada();
-            for(Nodo actual = _inicio; actual != null; actual = actual.Siguiente)
+            for (Nodo actual = _inicio; actual != null; actual = actual.Siguiente)
             {
                 if (actual.Dato == 1) { continue; }
                 if (EsPrimo(actual.Dato))
@@ -270,7 +264,7 @@ namespace MiListaEnlazada.Logica
         }
 
         //Método BuscarTodos
-        public MiListaEnlazada BuscarTodos (int valor)
+        public MiListaEnlazada BuscarTodos(int valor)
         {
             MiListaEnlazada posiciones = new MiListaEnlazada();
             Nodo actual = _inicio;
@@ -285,6 +279,95 @@ namespace MiListaEnlazada.Logica
                 posicion++;
             }
             return posiciones;
+        }
+
+        //Método de ordenamiento burbuja 
+        public void OrdenamientoBurbuja()
+        {
+            if (_cantidad < 2)
+            {
+                return;
+            }
+            bool huboCambio;
+            Nodo limite = null;
+
+            do
+            {
+                huboCambio = false;
+                Nodo actual = _inicio;
+                while (actual.Siguiente != limite)
+                {
+                    if (actual.Dato > actual.Siguiente.Dato)
+                    {
+                        int aux = actual.Dato;
+                        actual.Dato = actual.Siguiente.Dato;
+                        actual.Siguiente.Dato = aux;
+                        huboCambio = true;
+                    }
+                    actual = actual.Siguiente;
+                }
+                limite = actual;
+            } while (huboCambio);
+        }
+
+        //Método ordenamiento selección
+        public void OrdenamientoSeleccion() {
+        
+            for(Nodo i = _inicio; i != null && i.Siguiente != null; i = i.Siguiente)
+            {
+                Nodo minimo = i;
+                for(Nodo j = i.Siguiente; j != null; j = j.Siguiente)
+                {
+                    if (j.Dato<minimo.Dato)
+                    {
+                        minimo = j;
+                    }
+                }
+                if (minimo != i)
+                {
+                    int aux = i.Dato;
+                    i.Dato = minimo.Dato;
+                    minimo.Dato = aux;
+                }
+            }
+        }
+        //Método ordenamiento inserción
+        public void OrdenamientoInsercion()
+        {
+            if (_cantidad < 2)
+            {
+                return;
+            }
+            Nodo ordenado = null;
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo siguiente = actual.Siguiente;
+                if (ordenado == null || actual.Dato < ordenado.Dato)
+                {
+                    actual.Siguiente = ordenado;
+                    ordenado = actual;
+                }
+                else
+                {
+                    Nodo p = ordenado;
+                    while (p.Siguiente != null && p.Siguiente.Dato < actual.Dato)
+                    {
+                        p = p.Siguiente;
+                    }
+                    actual.Siguiente = p.Siguiente;
+                    p.Siguiente = actual;
+                }
+                actual = siguiente;
+            }
+            _inicio = ordenado;
+            Nodo ultimo = _inicio;
+            while(ultimo != null && ultimo.Siguiente != null)
+            {
+                ultimo = ultimo.Siguiente;
+            }
+            _fin = ultimo;  
         }
 
         //Método ToString

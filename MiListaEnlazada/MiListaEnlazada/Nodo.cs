@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace ListaEnlazada.Logica
+namespace MiListaEnlazada.Logica
 {
     public class Nodo
     {
